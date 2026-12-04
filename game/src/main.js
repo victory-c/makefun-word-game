@@ -95,7 +95,7 @@ function crackedVault(result) {
   game.mode = 'cracked';
   sound.open();
   pulseDoor('open', 0);
-  logLine('crack', `Cracked ${result.name} in ${result.moves} turns (par ${result.par})`);
+  logLine('crack', `✓ ${result.name}: ${result.moves} turns, par ${result.par}`);
   toast('CLICK. The door swings open!', 'good', 900);
   setTimeout(() => showCracked(result, game.heist, { next: advance }), 750);
 }

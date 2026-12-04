@@ -12,7 +12,7 @@ function crackQuietly(heist, wasted) {
   for (let i = 0; i < wasted; i += 1) turnTumbler(heist, i % vault.tumblers.length, i % 2 === 0 ? 1 : -1);
   for (const step of solve(vault)) turnTumbler(heist, step.index, step.direction);
   const result = heist.results[heist.results.length - 1];
-  logLine('crack', `Cracked ${result.name} in ${result.moves} turns (par ${result.par})`);
+  logLine('crack', `✓ ${result.name}: ${result.moves} turns, par ${result.par}`);
   nextVault(heist);
 }
 

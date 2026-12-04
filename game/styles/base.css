@@ -48,7 +48,7 @@ kbd { display: inline-block; min-width: 24px; padding: 2px 6px; margin-right: 3p
 .link-word { color: var(--violet); }
 .keys { list-style: none; margin: 0; padding: 0; font-size: 14px; line-height: 2; color: #cfd6e4; }
 .log { list-style: none; margin: 0; padding: 0; font-size: 14px; line-height: 1.6; }
-.log li { padding: 3px 8px; border-radius: 6px; margin-bottom: 4px; background: #182238; color: #cfd6e4; }
+.log li { padding: 2px 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; border-radius: 6px; margin-bottom: 4px; background: #182238; color: #cfd6e4; }
 .log li b { font-family: var(--font-letters); letter-spacing: 2px; }
 .log li.lit b { color: var(--green); }
 .log li.dark b { color: var(--red); }

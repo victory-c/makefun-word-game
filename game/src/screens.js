@@ -45,7 +45,7 @@ function miniVault(cols, lit = [], sel = -1, links = [], big = false) {
 
 /** The title screen. */
 export function showTitle(best, actions) {
-  const bestLine = best > 0 ? `Best getaway: ${formatLoot(best)}` : 'Six vaults · one heist clock · 2,000+ words';
+  const bestLine = best > 0 ? `Best getaway: ${formatLoot(best)}` : 'Six vaults · one heist clock · 4,400 words';
   show(`
     <div class="title-wrap">
       <div class="logo">TUMBLE<span>WORD</span></div>

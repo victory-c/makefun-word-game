@@ -52,3 +52,4 @@
 .ring span { width: 10px; text-align: center; }
 .ring span.on { color: var(--ivory); background: #2f3b57; border-radius: 2px; }
 .tumbler-col.selected .ring { box-shadow: 0 0 0 1px var(--brass-deep); }
+.ring span.code { color: var(--brass); text-decoration: underline 2px; text-underline-offset: 2px; }

@@ -51,10 +51,14 @@ function drawDrum(vault, index, lit, roll) {
 /** The whole ring in small type, the letters now in the window highlighted, so turns can be planned. */
 function drawRing(vault, index) {
   const size = vault.tumblers[index].length;
+  const code = vault.hints.has(index) ? codeSlots(vault, index) : null;
   const strip = el('div', 'ring');
   for (let step = -1; step < size - 1; step += 1) {
     const inWindow = step >= 0 && step < vault.rows;
-    strip.append(el('span', inWindow ? 'on' : '', letterAt(vault, index, step)));
+    const span = el('span', inWindow ? 'on' : '', letterAt(vault, index, step));
+    const slot = (((vault.offsets[index] + step) % size) + size) % size;
+    if (code && code.has(slot)) span.classList.add('code');
+    strip.append(span);
   }
   return strip;
 }

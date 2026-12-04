@@ -12,7 +12,7 @@
 - **Readable feedback on every turn.** A row that spells a word lights green with a lamp, the log calls out rows that light and break, and the toast names each new word.
 - **Par and stars.** A breadth-first solver computes every vault's exact par (fewest turns), so ★★★ means a perfect crack.
 - **Stethoscope.** Three per heist: gold marks show where a tumbler's code letters sit.
-- Any real word opens a row, not only the hidden answer (2,156 hand-picked everyday words).
+- Any real word opens a row, not only the hidden answer (4,400 hand-written words; vault answers come from the 2,150 most everyday ones).
 - Keyboard (arrows / WASD, H, Esc) and mouse (click, ▲▼ buttons, scroll wheel). Sounds are synthesised live; no assets, no network, no build step.
 
 Code map: `game/src/vault.js` (tumbler rules), `builder.js` (vault generation), `solver.js` (par search), `heist.js` (clock, loot, stars), `vault-view.js` / `hud.js` / `screens.js` (drawing), `input.js`, `audio.js`, `shots.js` (the screenshot scenes, `?shot=play&seed=7`).

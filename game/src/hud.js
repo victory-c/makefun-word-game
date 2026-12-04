@@ -2,7 +2,7 @@
 // heist progress pips, the safecracker's log and the toast that calls out each row as it lights.
 
 const $ = (id) => document.getElementById(id);
-const LOG_LIMIT = 6;
+const LOG_LIMIT = 7;
 
 /** Seconds as m:ss. */
 export function formatClock(seconds) {
