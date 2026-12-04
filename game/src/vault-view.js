@@ -4,6 +4,8 @@
 import { dragChain, letterAt, litRows, rowTexts } from './vault.js';
 
 const $ = (id) => document.getElementById(id);
+const WHEEL_GAP_MS = 150;
+let lastWheel = -Infinity;
 
 function el(tag, className, text) {
   const node = document.createElement(tag);
@@ -89,7 +91,13 @@ export function drawVault(vault, selected, rolled, onTurn, onSelect) {
     down.addEventListener('click', (event) => { event.stopPropagation(); onTurn(index, -1); });
     const drum = drawDrum(vault, index, lit, rolled.get(index) ?? 0);
     col.addEventListener('click', () => onSelect(index));
-    col.addEventListener('wheel', (event) => { event.preventDefault(); onTurn(index, event.deltaY > 0 ? -1 : 1); }, { passive: false });
+    col.addEventListener('wheel', (event) => {
+      event.preventDefault();
+      // Trackpads send a burst of wheel events per swipe: one turn per 150 ms at most.
+      if (event.timeStamp - lastWheel < WHEEL_GAP_MS || Math.abs(event.deltaY) < 4) return;
+      lastWheel = event.timeStamp;
+      onTurn(index, event.deltaY > 0 ? -1 : 1);
+    }, { passive: false });
     const tag = el('div', 'tag', index === selected && drags > 0 ? `#${index + 1} drags ${drags}` : `#${index + 1}`);
     col.append(up, drum, down, drawRing(vault, index), tag);
     if (vault.hints.has(index)) col.append(el('div', 'badge', hintLabel(vault, index)));
