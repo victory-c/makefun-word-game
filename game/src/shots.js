@@ -68,7 +68,7 @@ export function stageShot(name, seed, api) {
     return;
   }
   if (name === 'cracked') {
-    skipTo(api, seed, 2, 160);
+    skipTo(api, seed, 4, 131);
     approach(api, 0);
     return;
   }

@@ -7,6 +7,7 @@
 **Tumbleword** is a safecracking word game for desktop browsers. Each vault is a row of letter tumblers seen through a window two or three letters tall: every row of the window must spell a word **at the same time**. Turning one tumbler changes a letter in every row at once, so you solve a whole stack of words together, and later vaults add *linked* tumblers that drag their neighbour along.
 
 ![Tumbleword in play](screenshots/1-play.jpg)
+![A vault cracked](screenshots/3-cracked.jpg)
 
 - **Six vaults, one heist clock.** From a 3-letter piggy bank to the 5-letter Grand Reserve; every crack adds time, and at 0:00 the alarm catches you.
 - **Readable feedback on every turn.** A row that spells a word lights green with a lamp, the log calls out rows that light and break, and the toast names each new word.
