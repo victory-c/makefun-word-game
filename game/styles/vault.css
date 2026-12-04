@@ -1,7 +1,10 @@
 /* The vault door: brass-framed window, ivory tumbler drums, row lamps, links and the toast. */
 #door { position: relative; display: flex; align-items: center; justify-content: center; min-width: 0; }
 #door::before { content: ""; position: absolute; inset: 26px 34px; border-radius: 36px; background: repeating-linear-gradient(90deg, #222c41 0 2px, #1c2537 2px 9px); border: 3px solid #36435f; box-shadow: inset 0 0 60px #0008, 0 12px 40px #0007; }
-.tumblers { --cell: 84px; position: relative; display: flex; align-items: center; gap: 10px; padding: 28px 34px; border-radius: 26px; background: linear-gradient(#2b3550, #1a2236); border: 4px solid var(--brass-deep); box-shadow: 0 0 0 3px #f0c46a55, 0 18px 50px #000a; }
+.tumblers { --cell: 84px; position: relative; display: flex; align-items: center; gap: 10px; padding: 28px 34px; border-radius: 26px;
+  background: radial-gradient(circle at 16px 16px, #f6d48a 0 3px, #9a6a1c 4px 6px, transparent 7px), radial-gradient(circle at calc(100% - 16px) 16px, #f6d48a 0 3px, #9a6a1c 4px 6px, transparent 7px),
+    radial-gradient(circle at 16px calc(100% - 16px), #f6d48a 0 3px, #9a6a1c 4px 6px, transparent 7px), radial-gradient(circle at calc(100% - 16px) calc(100% - 16px), #f6d48a 0 3px, #9a6a1c 4px 6px, transparent 7px),
+    linear-gradient(#2b3550, #1a2236); border: 4px solid var(--brass-deep); box-shadow: 0 0 0 3px #f0c46a55, 0 18px 50px #000a; }
 .tumbler-col { display: flex; flex-direction: column; align-items: center; gap: 8px; position: relative; }
 .turn { width: 64px; height: 34px; border: none; border-radius: 10px; background: var(--steel-hi); color: var(--muted); font-size: 18px; cursor: pointer; transition: background .12s, color .12s; }
 .turn:hover { background: var(--brass); color: var(--ink); }

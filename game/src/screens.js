@@ -43,8 +43,33 @@ function miniVault(cols, lit = [], sel = -1, links = [], big = false) {
   return `<div class="mini${big ? ' big' : ''}">${parts.join('')}</div>`;
 }
 
-/** The title screen. */
-export function showTitle(best, actions) {
+const SPIN_LETTERS = 'ABCDEFGHIJKLMNOPRSTUVWY';
+
+/** Spin the title vault's tumblers, then settle them left to right onto their words and light the rows. */
+function spinTitleVault() {
+  const cols = [...document.querySelectorAll('.mini.big .col')];
+  const cells = cols.map((col) => [...col.children]);
+  const finals = cells.map((list) => list.map((cell) => cell.textContent));
+  const settled = cols.map(() => false);
+  for (const list of cells) for (const cell of list) cell.classList.remove('lit');
+  const timer = setInterval(() => {
+    cells.forEach((list, c) => {
+      if (settled[c]) return;
+      for (const cell of list) cell.textContent = SPIN_LETTERS[Math.floor(Math.random() * SPIN_LETTERS.length)];
+    });
+  }, 70);
+  cols.forEach((_, c) => setTimeout(() => {
+    settled[c] = true;
+    cells[c].forEach((cell, i) => { cell.textContent = finals[c][i]; });
+    if (settled.every(Boolean)) {
+      clearInterval(timer);
+      for (const list of cells) list.slice(1, -1).forEach((cell) => cell.classList.add('lit'));
+    }
+  }, 500 + c * 280));
+}
+
+/** The title screen; `animate` spins the title vault into place. */
+export function showTitle(best, actions, animate = false) {
   const bestLine = best > 0 ? `Best getaway: ${formatLoot(best)}` : 'Six vaults · one heist clock · 4,400 words';
   show(`
     <div class="title-wrap">
@@ -57,6 +82,7 @@ export function showTitle(best, actions) {
       </div>
       <div class="best">${bestLine}</div>
     </div>`, actions, true);
+  if (animate) spinTitleVault();
 }
 
 /** The how-to-play screen: the twist, a worked turn, linked tumblers, controls and scoring. */

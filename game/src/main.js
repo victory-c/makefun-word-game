@@ -126,7 +126,7 @@ function endHeist() {
 
 function goTitle() {
   game.mode = 'title';
-  showTitle(game.best, { start: () => startHeist(), howto: openHowTo });
+  showTitle(game.best, { start: () => startHeist(), howto: openHowTo }, true);
 }
 
 function openHowTo() {
