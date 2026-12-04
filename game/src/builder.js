@@ -36,8 +36,12 @@ function windRing(random, answers, column, size, start, length) {
   return ring;
 }
 
-/** A finished vault for `spec`, scrambled to a par between spec.minPar and spec.maxPar. */
+/**
+ * A finished vault for `spec`, scrambled to a par between spec.minPar and spec.maxPar. If no
+ * scramble lands in that range, the hardest fair one found is used, so building never fails.
+ */
 export function buildVault(spec, random) {
+  let fallback = null;
   for (let attempt = 0; attempt < 60; attempt += 1) {
     const answers = pickAnswers(random, spec.width, spec.rows);
     const solution = [];
@@ -55,13 +59,19 @@ export function buildVault(spec, random) {
       const offsets = tumblers.map((ring) => randomInt(random, ring.length));
       if (litRows(vault, offsets).some(Boolean)) continue;
       const par = parFrom(vault, offsets);
-      if (par < spec.minPar || par > spec.maxPar) continue;
-      vault.offsets = offsets;
-      vault.par = par;
-      return vault;
+      if (par === Infinity || par === 0) continue;
+      if (par >= spec.minPar && par <= spec.maxPar) {
+        vault.offsets = offsets;
+        vault.par = par;
+        return vault;
+      }
+      if (fallback === null || par > fallback.par) fallback = { vault, offsets, par };
     }
   }
-  throw new Error(`no fair vault for ${spec.name}`);
+  if (fallback === null) return buildVault({ ...spec, ring: spec.ring + 1 }, random);
+  fallback.vault.offsets = fallback.offsets;
+  fallback.vault.par = fallback.par;
+  return fallback.vault;
 }
 
 /** Every vault of the heist from one seed, in order. */

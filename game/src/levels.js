@@ -9,7 +9,7 @@ export const HEIST = [
   { name: 'Hotel Strongbox', intro: 'Three rows! Every tumbler feeds three words at once.', width: 3, rows: 3, ring: 6, links: [], minPar: 4, maxPar: 6 },
   { name: 'Jeweller\'s Case', intro: 'New: a purple LINK. Turning #2 also turns #3.', width: 4, rows: 2, ring: 6, links: [1], minPar: 5, maxPar: 7 },
   { name: 'Museum Vault', intro: 'Linked and three rows deep. Read the ring strips to plan.', width: 4, rows: 3, ring: 7, links: [0], minPar: 6, maxPar: 8 },
-  { name: 'The Grand Reserve', intro: 'Five letters, two links. The big one.', width: 5, rows: 3, ring: 7, links: [1, 3], minPar: 7, maxPar: 9 },
+  { name: 'The Grand Reserve', intro: 'Five letters, two links. The big one.', width: 5, rows: 3, ring: 6, links: [1, 3], minPar: 7, maxPar: 9 },
 ];
 
 /** Seconds on the heist clock at the start, and added for each vault cracked. */
