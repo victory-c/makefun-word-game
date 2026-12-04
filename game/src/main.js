@@ -11,7 +11,7 @@ import { litRows, rowTexts } from './vault.js';
 import { drawVault } from './vault-view.js';
 
 const BEST_KEY = 'tumbleword.best';
-const game = { mode: 'title', heist: null, best: loadBest(), rolled: new Map(), last: 0, lastWhole: 0 };
+const game = { mode: 'title', cardReady: false, heist: null, best: loadBest(), rolled: new Map(), last: 0, lastWhole: 0 };
 
 function loadBest() {
   try { return Number(localStorage.getItem(BEST_KEY)) || 0; } catch { return 0; }
@@ -95,11 +95,17 @@ function crackedVault(result) {
   pulseDoor('open', 0);
   logLine('crack', `✓ ${result.name}: ${result.moves} turns, par ${result.par}`);
   toast('CLICK. The door swings open!', 'good', 900);
-  setTimeout(() => showCracked(result, game.heist, { next: advance }), 750);
+  game.cardReady = false;
+  const heist = game.heist;
+  setTimeout(() => {
+    if (game.mode !== 'cracked' || game.heist !== heist) return;
+    game.cardReady = true;
+    showCracked(result, heist, { next: advance });
+  }, 750);
 }
 
 function advance() {
-  if (game.mode !== 'cracked') return;
+  if (game.mode !== 'cracked' || !game.cardReady) return;
   document.getElementById('door').classList.remove('open');
   if (nextVault(game.heist)) {
     game.mode = 'play';
@@ -228,6 +234,7 @@ function boot() {
     window.__twClock = (seconds) => { game.heist.clock = seconds; };
   }
   bindKeys(onAction);
+  window.addEventListener('resize', () => { if (game.heist !== null) redraw(); });
   goTitle();
   game.last = performance.now();
   requestAnimationFrame(frame);

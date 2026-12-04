@@ -56,3 +56,5 @@
 .results td.words { font: bold 17px var(--font-letters); letter-spacing: 2px; color: var(--green); }
 .results td.miss { color: var(--red); font-family: var(--font); letter-spacing: 0; }
 .results .st { color: var(--brass); letter-spacing: 2px; }
+.note { margin: 0 0 8px; font-size: 15px; color: #cfd6e4; }
+.note b { font-family: var(--font-letters); letter-spacing: 2px; color: var(--brass); }

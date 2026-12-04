@@ -125,6 +125,7 @@ export function showCracked(result, heist, actions) {
       <h1 class="good">VAULT CRACKED</h1>
       <p class="lede">${result.name} · ${verdict}</p>
       ${wordTiles(result.words)}
+      ${result.words.join() === result.hidden.join() ? '<p class="note">You found the hidden code exactly.</p>' : `<p class="note">Your own words! The hidden code was <b>${result.hidden.join(' · ')}</b>.</p>`}
       <div class="stars">${starRow(result.stars)}</div>
       <div class="stats">
         <div class="stat"><small>TURNS / PAR</small><b>${result.moves} / ${result.par}</b></div>
@@ -156,7 +157,7 @@ export function showEnd(heist, best, actions) {
   const escaped = heist.ended === 'escaped';
   const rows = heist.vaults.map((vault, index) => {
     const result = heist.results[index];
-    if (!result) return `<tr><td>${index + 1}. ${vault.name}</td><td class="words miss">${index === heist.results.length ? 'alarm went off here' : 'never reached'}</td><td>–</td><td>–</td></tr>`;
+    if (!result) return `<tr><td>${index + 1}. ${vault.name}</td><td class="words miss">${index === heist.results.length ? `alarm! the code was ${vault.answers.join(' · ')}` : 'never reached'}</td><td>–</td><td>–</td></tr>`;
     return `<tr><td>${index + 1}. ${result.name}</td><td class="words">${result.words.join(' · ')}</td><td>${result.moves} / ${result.par}</td><td class="st">${'★'.repeat(result.stars)}</td></tr>`;
   }).join('');
   const stars = heist.results.reduce((sum, r) => sum + r.stars, 0);

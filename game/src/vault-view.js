@@ -71,7 +71,10 @@ export function drawVault(vault, selected, rolled, onTurn, onSelect) {
   const host = $('tumblers');
   host.replaceChildren();
   host.style.setProperty('--rows', String(vault.rows));
-  const cell = vault.tumblers.length <= 3 && vault.rows <= 2 ? 104 : vault.tumblers.length <= 4 ? 92 : 84;
+  const preferred = vault.tumblers.length <= 3 && vault.rows <= 2 ? 104 : vault.tumblers.length <= 4 ? 92 : 84;
+  // Fit the window to the door's height: buttons, ring strip, tag and toast take about 310px.
+  const room = Math.floor((document.getElementById('door').clientHeight - 310) / (vault.rows + 1));
+  const cell = Math.max(48, Math.min(preferred, room || preferred));
   host.style.setProperty('--cell', `${cell}px`);
   const lit = litRows(vault);
   const drags = dragChain(vault, selected).length - 1;

@@ -62,7 +62,7 @@ function crack(heist, vault) {
   const stars = starsFor(vault.moves, vault.par);
   const parBonus = stars === 3 ? LOOT_AT_PAR : stars === 2 ? LOOT_NEAR_PAR : 0;
   const loot = vault.rows * LOOT_PER_WORD + parBonus;
-  const result = { name: vault.name, words: rowTexts(vault), moves: vault.moves, par: vault.par, stars, loot, hints: vault.hints.size };
+  const result = { name: vault.name, words: rowTexts(vault), hidden: vault.answers, moves: vault.moves, par: vault.par, stars, loot, hints: vault.hints.size };
   heist.loot += loot;
   heist.clock += CLOCK_BONUS;
   heist.results.push(result);

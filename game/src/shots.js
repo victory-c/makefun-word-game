@@ -72,6 +72,13 @@ export function stageShot(name, seed, api) {
     approach(api, 0);
     return;
   }
+  if (name === 'busted') {
+    skipTo(api, seed, 4, 0);
+    approach(api, 4);
+    api.game.heist.ended = 'busted';
+    showers.endHeist();
+    return;
+  }
   if (name === 'end') {
     skipTo(api, seed, 5, 37);
     crackQuietly(api.game.heist, WASTE[5]);
