@@ -58,6 +58,7 @@ function skipTo(api, seed, count, clock) {
 export function stageShot(name, seed, api) {
   const { showers } = api;
   if (name === 'title') { showers.showTitle(0, {}); return; }
+  if (name === 'first') { api.startHeist(seed); return; }
   if (name === 'howto') { api.startHeist(seed); showers.showHowTo({}, false); return; }
   if (name === 'play') { skipTo(api, seed, 5, 96); approachBrightest(api); return; }
   if (name === 'links') {

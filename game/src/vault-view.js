@@ -71,6 +71,8 @@ export function drawVault(vault, selected, rolled, onTurn, onSelect) {
   const host = $('tumblers');
   host.replaceChildren();
   host.style.setProperty('--rows', String(vault.rows));
+  const cell = vault.tumblers.length <= 3 && vault.rows <= 2 ? 104 : vault.tumblers.length <= 4 ? 92 : 84;
+  host.style.setProperty('--cell', `${cell}px`);
   const lit = litRows(vault);
   const drags = dragChain(vault, selected).length - 1;
   vault.tumblers.forEach((_, index) => {

@@ -50,6 +50,7 @@ export function buildVault(spec, random) {
     const links = Array.from({ length: spec.width }, (_, i) => spec.links.includes(i));
     const vault = createVault({ name: spec.name, tumblers, offsets: solution, links, rows: spec.rows, answers });
     vault.solution = solution;
+    vault.intro = spec.intro;
     for (let scramble = 0; scramble < 40; scramble += 1) {
       const offsets = tumblers.map((ring) => randomInt(random, ring.length));
       if (litRows(vault, offsets).some(Boolean)) continue;

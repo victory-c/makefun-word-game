@@ -32,10 +32,8 @@ function redraw() {
 
 function announceVault() {
   const vault = currentVault(game.heist);
-  const words = `${vault.rows} words of ${vault.tumblers.length} letters`;
-  const links = vault.links.some(Boolean) ? ' · watch the links!' : '';
-  logLine('plain', `Vault ${game.heist.index + 1}: ${vault.name}, ${words}${links}`);
-  toast(`${vault.name}: find ${words}`, 'plain', 1800);
+  logLine('plain', `Vault ${game.heist.index + 1}: ${vault.name}. ${vault.intro}`);
+  toast(`${vault.name} · ${vault.intro}`, 'plain', 3200);
 }
 
 export function startHeist(seed = (Date.now() ^ (Math.random() * 1e9)) >>> 0) {
