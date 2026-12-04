@@ -7,7 +7,7 @@ import { clearLog, drawClock, drawHud, logLine, pulseDoor, toast } from './hud.j
 import { bindKeys } from './input.js';
 import { hideOverlay, showCracked, showEnd, showHowTo, showPause, showTitle } from './screens.js';
 import { stageShot } from './shots.js';
-import { rowTexts } from './vault.js';
+import { litRows, rowTexts } from './vault.js';
 import { drawVault } from './vault-view.js';
 
 const BEST_KEY = 'tumbleword.best';
@@ -72,11 +72,19 @@ function turnSelected(direction) {
   outcome.lit.forEach((on, row) => {
     if (!on) return;
     logLine('lit', `Row ${row + 1} lit: `, texts[row]);
-    if (!outcome.result) { toast(`${texts[row]} ✓  row ${row + 1} is a word`, 'good'); sound.lit(); }
   });
+  if (!outcome.result && outcome.lit.some(Boolean)) {
+    const vault = currentVault(heist);
+    const words = texts.filter((_, row) => outcome.lit[row]).join(' + ');
+    const count = litRows(vault).filter(Boolean).length;
+    const left = vault.rows - count === 1 ? ' · one row to go!' : '';
+    toast(`${words} ✓  ${count} of ${vault.rows} rows lit${left}`, 'good');
+    sound.lit();
+  }
   outcome.dark.forEach((off, row) => {
     if (!off) return;
     logLine('dark', `Row ${row + 1} broke: `, texts[row]);
+    if (!outcome.lit.some(Boolean)) toast(`Row ${row + 1} broke: ${texts[row]} is not a word`, 'bad');
     sound.dark();
   });
   redraw();

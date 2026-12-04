@@ -48,3 +48,7 @@
 #door.open .tumblers { border-color: var(--green); box-shadow: 0 0 0 3px #3ddc8466, 0 0 60px #3ddc8455; }
 #door.shake .tumblers { animation: shake .35s; }
 @keyframes shake { 25% { transform: translateX(-6px); } 50% { transform: translateX(5px); } 75% { transform: translateX(-3px); } }
+.ring { display: flex; gap: 1px; padding: 3px 4px; border-radius: 6px; background: #121a2b; font: bold 12px var(--font-letters); color: #6f7b95; }
+.ring span { width: 10px; text-align: center; }
+.ring span.on { color: var(--ivory); background: #2f3b57; border-radius: 2px; }
+.tumbler-col.selected .ring { box-shadow: 0 0 0 1px var(--brass-deep); }

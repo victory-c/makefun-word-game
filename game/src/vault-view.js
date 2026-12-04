@@ -48,6 +48,17 @@ function drawDrum(vault, index, lit, roll) {
   return drum;
 }
 
+/** The whole ring in small type, the letters now in the window highlighted, so turns can be planned. */
+function drawRing(vault, index) {
+  const size = vault.tumblers[index].length;
+  const strip = el('div', 'ring');
+  for (let step = -1; step < size - 1; step += 1) {
+    const inWindow = step >= 0 && step < vault.rows;
+    strip.append(el('span', inWindow ? 'on' : '', letterAt(vault, index, step)));
+  }
+  return strip;
+}
+
 /**
  * Rebuild the vault display. `rolled` maps tumbler index to the direction it just turned, so
  * those drums animate; `onTurn(index, direction)` and `onSelect(index)` wire up the mouse.
@@ -71,7 +82,7 @@ export function drawVault(vault, selected, rolled, onTurn, onSelect) {
     col.addEventListener('click', () => onSelect(index));
     col.addEventListener('wheel', (event) => { event.preventDefault(); onTurn(index, event.deltaY > 0 ? -1 : 1); }, { passive: false });
     const tag = el('div', 'tag', index === selected && drags > 0 ? `#${index + 1} drags ${drags}` : `#${index + 1}`);
-    col.append(up, drum, down, tag);
+    col.append(up, drum, down, drawRing(vault, index), tag);
     if (vault.hints.has(index)) col.append(el('div', 'badge', hintLabel(vault, index)));
     host.append(col);
     if (index < vault.tumblers.length - 1 && vault.links[index]) {
