@@ -216,6 +216,11 @@ function boot() {
     stageShot(shot, Number(params.get('seed') ?? 1), { game, redraw, startHeist, turnSelected, select, showers: { showHowTo, showTitle, showEnd, showCracked, endHeist, stethoscope } });
     return;
   }
+  if (params.has('debug')) {
+    // Test hooks for automated play-throughs: the vault in front of the player and the clock.
+    window.__tw = () => currentVault(game.heist);
+    window.__twClock = (seconds) => { game.heist.clock = seconds; };
+  }
   bindKeys(onAction);
   goTitle();
   game.last = performance.now();
