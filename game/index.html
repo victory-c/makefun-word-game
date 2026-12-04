@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tumbleword: crack the vault, three words at a time</title>
+<link rel="stylesheet" href="./styles/base.css">
+<link rel="stylesheet" href="./styles/vault.css">
+<link rel="stylesheet" href="./styles/screens.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand">TUMBLE<span>WORD</span></div>
+    <div class="vault-title"><span id="vault-name">Piggy Bank</span><span id="vault-pips" class="pips"></span></div>
+    <div class="meters">
+      <div class="meter" id="meter-clock"><small>ALARM IN</small><b id="clock">2:30</b></div>
+      <div class="meter"><small>LOOT</small><b id="loot">$0</b></div>
+      <div class="meter"><small>TURNS / PAR</small><b id="moves">0 / 0</b></div>
+      <div class="meter"><small>STETHOSCOPE</small><b id="hints">3</b></div>
+    </div>
+  </header>
+  <main id="stage">
+    <section id="door" aria-label="The vault door">
+      <div id="tumblers" class="tumblers"></div>
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    </section>
+    <aside id="side">
+      <h2>How to crack it</h2>
+      <ol class="rules">
+        <li>The window shows <b>a stack of words</b>. Each row reads left to right.</li>
+        <li>Turning one tumbler changes <b>every row at once</b>.</li>
+        <li>A row that spells a word lights <b class="ok">green</b>. Light them all to open the vault.</li>
+        <li><b class="link-word">Linked</b> tumblers drag their right neighbour with them.</li>
+      </ol>
+      <h2>Controls</h2>
+      <ul class="keys">
+        <li><kbd>&larr;</kbd><kbd>&rarr;</kbd> pick a tumbler</li>
+        <li><kbd>&uarr;</kbd><kbd>&darr;</kbd> turn it (or click / scroll)</li>
+        <li><kbd>H</kbd> stethoscope: shows a tumbler's code letters</li>
+        <li><kbd>Esc</kbd> pause &amp; rules</li>
+      </ul>
+      <h2>Safecracker's log</h2>
+      <ul id="log" class="log"></ul>
+    </aside>
+  </main>
+  <div id="overlay" class="overlay hidden"></div>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
